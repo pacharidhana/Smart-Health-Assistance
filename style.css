@@ -1,0 +1,215 @@
+/* -------------------- General Reset -------------------- */
+* {
+  margin:0; 
+  padding:0; 
+  box-sizing:border-box; 
+  font-family: Arial, sans-serif;
+}
+
+body {
+  line-height:1.6; 
+  color:#333; 
+  transition: background 0.3s, color 0.3s;
+}
+
+.container {
+  max-width:1200px; 
+  margin:auto; 
+  padding:20px;
+}
+
+/* -------------------- Header & Navigation -------------------- */
+header {
+  background:#0077b6; 
+  color:#fff; 
+  padding:20px; 
+  display:flex; 
+  flex-wrap:wrap; 
+  justify-content:space-between; 
+  align-items:center;
+}
+
+header h1 {margin-bottom:10px;}
+
+nav ul {
+  display:flex; 
+  flex-wrap:wrap; 
+  list-style:none;
+}
+
+nav ul li {margin:5px 10px;}
+nav ul li a {color:#fff; text-decoration:none;}
+nav ul li a:hover{text-decoration:underline;}
+
+#toggleTheme {
+  padding:5px 10px; 
+  cursor:pointer; 
+  border:none; 
+  border-radius:5px; 
+  background:#fff; 
+  color:#0077b6; 
+  font-size:16px;
+}
+
+/* -------------------- Sections -------------------- */
+section {padding:60px 20px; text-align:center;}
+section:nth-child(even){background:#f0f8ff;}
+section:nth-child(odd){background:#caf0f8;}
+
+/* -------------------- Fade-in Animation -------------------- */
+.fade-in {
+  opacity:0; 
+  transform: translateY(20px); 
+  animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+  to {opacity:1; transform:translateY(0);}
+}
+
+/* -------------------- Cards Layout -------------------- */
+.diet-cards, .tips, .yoga-grid {
+  display:flex; 
+  flex-wrap:wrap; 
+  justify-content:center; 
+  gap:20px;
+}
+
+.card, .tip-card, .yoga-card {
+  background:#fff; 
+  border-radius:10px; 
+  padding:15px; 
+  width:200px; 
+  box-shadow:0 5px 15px rgba(0,0,0,0.1); 
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover, .tip-card:hover, .yoga-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card img, .tip-card img, .yoga-card img {width:100%; border-radius:10px;}
+
+/* -------------------- Forms -------------------- */
+form input, form textarea, form select, form button {
+  padding:10px; 
+  margin:5px 0; 
+  border-radius:5px; 
+  border:1px solid #0077b6;
+}
+
+form button {
+  background:#0077b6; 
+  color:#fff; 
+  cursor:pointer; 
+  transition: background 0.3s;
+}
+
+form button:hover {background:#023e8a;}
+
+/* -------------------- Chat Box -------------------- */
+.chat-box {
+  border:1px solid #0077b6; 
+  height:300px; 
+  overflow-y:auto; 
+  padding:10px; 
+  border-radius:10px; 
+  background:#fff; 
+  margin-bottom:10px;
+}
+
+.chat-box p.user{text-align:right; color:#0077b6;}
+.chat-box p.assistant{text-align:left; color:#023e8a;}
+#userInput {width:80%; padding:10px; border-radius:5px; border:1px solid #0077b6;}
+
+/* -------------------- Dark Mode -------------------- */
+body.dark {
+  background:#121212; 
+  color:#f0f0f0;
+}
+
+body.dark header {background:#001f3f;}
+
+body.dark .card, 
+body.dark .tip-card, 
+body.dark .yoga-card, 
+body.dark .chat-box {
+  background:#1e1e1e; 
+  color:#f0f0f0; 
+  border:1px solid #0077b6;
+}
+
+body.dark form input,
+body.dark form textarea,
+body.dark form select {
+  background:#1e1e1e; 
+  color:#f0f0f0; 
+  border:1px solid #0077b6;
+}
+
+body.dark form button {background:#0077b6; color:#fff;}
+
+/* -------------------- Disease Info -------------------- */
+#diseaseInfo {
+  margin-top: 20px;
+  text-align: left;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 15px;
+  border: 1px solid #0077b6;
+  border-radius: 10px;
+  background-color: #f0f8ff;
+}
+
+/* -------------------- Yoga Grid -------------------- */
+.yoga-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+}
+
+.yoga-card p {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* -------------------- Diet Cards -------------------- */
+.diet-cards .card h3 {
+  margin: 10px 0 5px 0;
+}
+
+.diet-cards .card p {
+  font-size: 14px;
+}
+
+/* -------------------- Tips -------------------- */
+.tips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.tip-card h3 {
+  margin: 10px 0 5px 0;
+}
+
+.tip-card p {
+  font-size: 14px;
+}
+
+/* -------------------- Footer -------------------- */
+footer {
+  background: #0077b6;
+  color: #fff;
+  padding: 15px 0;
+  text-align: center;
+}
+
+/* -------------------- Responsive -------------------- */
+@media screen and (max-width:768px){
+  nav ul {flex-direction: column;}
+  .diet-cards, .tips, .yoga-grid {flex-direction: column; align-items: center;}
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Health Assistance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="container">
+    <h1>Smart Health Assistance</h1>
+    <button id="toggleTheme">🌙 Dark Mode</button>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#diseases">Diseases</a></li>
+        <li><a href="#diet">Diet Plan</a></li>
+        <li><a href="#firstaid">First Aid</a></li>
+        <li><a href="#yoga">Yoga Asanas</a></li>
+        <li><a href="#bmi">BMI</a></li>
+        <li><a href="#meal">Meal Planner</a></li>
+        <li><a href="#assistant">AI Assistant</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Home Section -->
+<section id="home">
+  <div class="container fade-in">
+    <h2>Your Health, Our Priority</h2>
+    <p>Get guidance, first aid, and personalized suggestions for common health issues.</p>
+    <img src="images/health_home.png" alt="Health" class="home-img">
+  </div>
+</section>
+
+<!-- Diseases Section -->
+<section id="diseases">
+  <div class="container fade-in">
+    <h2>Common Diseases & Symptoms</h2>
+    <select id="diseaseSelect" onchange="showDiseaseInfo()">
+      <option value="">Select a Disease</option>
+      <option value="fever">Fever</option>
+      <option value="headache">Headache</option>
+      <option value="stomach">Stomach Pain</option>
+      <option value="cold">Cold</option>
+      <option value="cough">Cough</option>
+      <option value="muscle">Muscle Pain</option>
+      <option value="typhoid">Typhoid</option>
+      <option value="diarrhea">Diarrhea</option>
+      <option value="asthma">Asthma</option>
+      <option value="heart">Heart Attack</option>
+      <option value="lungs">Lung Issues</option>
+    </select>
+    <div id="diseaseInfo" class="fade-in"></div>
+  </div>
+</section>
+
+<!-- Diet Plan -->
+<section id="diet">
+  <div class="container fade-in">
+    <h2>Diet Plan</h2>
+    <div class="diet-cards">
+      <div class="card">
+        <img src="images/weightloss.png" alt="Weight Loss">
+        <h3>Weight Loss</h3>
+        <p>Low-calorie meals, high protein.</p>
+      </div>
+      <div class="card">
+        <img src="images/muscle.png" alt="Muscle Gain">
+        <h3>Muscle Gain</h3>
+        <p>Protein-rich and balanced carbs.</p>
+      </div>
+      <div class="card">
+        <img src="images/maintenance.png" alt="Maintenance">
+        <h3>Maintenance</h3>
+        <p>Balanced nutrition for overall health.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- First Aid Section -->
+<section id="firstaid">
+  <div class="container fade-in">
+    <h2>First Aid Tips</h2>
+    <div class="tips">
+      <div class="tip-card">
+        <img src="images/burn.png" alt="Burns">
+        <h3>Burns</h3>
+        <p>Cool the burn, cover with clean cloth.</p>
+      </div>
+      <div class="tip-card">
+        <img src="images/cuts.png" alt="Cuts">
+        <h3>Cuts</h3>
+        <p>Clean, apply antiseptic, cover.</p>
+      </div>
+      <div class="tip-card">
+        <img src="images/sprain.png" alt="Sprains">
+        <h3>Sprains</h3>
+        <p>Rest, Ice, Compression, Elevation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Yoga Asanas -->
+<section id="yoga">
+  <div class="container fade-in">
+    <h2>Yoga Asanas</h2>
+    <div class="yoga-grid">
+      <div class="yoga-card"><img src="images/tadasana.png" alt="Tadasana"><p>Tadasana</p></div>
+      <div class="yoga-card"><img src="images/vrikshasana.png" alt="Vrikshasana"><p>Vrikshasana</p></div>
+      <div class="yoga-card"><img src="images/downward_dog.png" alt="Downward Dog"><p>Adho Mukha Svanasana</p></div>
+      <div class="yoga-card"><img src="images/cobra.png" alt="Cobra"><p>Bhujangasana</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BMI Calculator -->
+<section id="bmi">
+  <div class="container fade-in">
+    <h2>BMI Calculator</h2>
+    <form id="bmiForm">
+      <input type="number" id="height" placeholder="Height in cm" required>
+      <input type="number" id="weight" placeholder="Weight in kg" required>
+      <button type="submit">Calculate BMI</button>
+    </form>
+    <p id="bmiResult"></p>
+  </div>
+</section>
+
+<!-- Daily Meal Planner -->
+<section id="meal">
+  <div class="container fade-in">
+    <h2>Daily Meal Planner</h2>
+    <select id="mealGoal">
+      <option value="weightloss">Weight Loss</option>
+      <option value="muscle">Muscle Gain</option>
+      <option value="maintenance">Maintenance</option>
+    </select>
+    <button onclick="generateMealPlan()">Show Plan</button>
+    <div id="mealPlan" class="fade-in"></div>
+  </div>
+</section>
+
+<!-- AI Assistant -->
+<section id="assistant">
+  <div class="container fade-in">
+    <h2>AI Health Assistant</h2>
+    <div class="chat-box" id="chatBox"></div>
+    <input type="text" id="userInput" placeholder="Ask about symptoms or diseases">
+    <button onclick="askAssistant()">Send</button>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container fade-in">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Smart Health Assistance. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
